@@ -1,0 +1,37 @@
+{
+  "total": 1969,
+  "byType": {
+    "novel": 450,
+    "book": 1061,
+    "magazine": 455,
+    "comic": 3
+  },
+  "byGenre": {
+    "novel": 440,
+    "religion": 535,
+    "history": 533,
+    "medicine": 284,
+    "philosophy": 185,
+    "science": 275,
+    "magazine": 106,
+    "adventure": 18,
+    "animals": 74,
+    "nature": 3,
+    "selfdev": 52,
+    "comics": 3,
+    "fantasy": 11,
+    "mystery": 17,
+    "thriller": 5,
+    "scifi": 1,
+    "action": 12
+  },
+  "byLang": {
+    "ar": 1969
+  },
+  "sources": {
+    "ia": 1962,
+    "gutenberg": 1,
+    "openlibrary": 6
+  },
+  "updatedAt": "2026-12-12T21:01:57.518Z"
+}
