@@ -1,13 +1,13 @@
 {
-  "total": 1969,
+  "total": 2019,
   "byType": {
-    "novel": 450,
+    "novel": 500,
     "book": 1061,
     "magazine": 455,
     "comic": 3
   },
   "byGenre": {
-    "novel": 440,
+    "novel": 490,
     "religion": 535,
     "history": 533,
     "medicine": 284,
@@ -26,12 +26,13 @@
     "action": 12
   },
   "byLang": {
-    "ar": 1969
+    "ar": 2019
   },
   "sources": {
+    "googlebooks": 50,
     "ia": 1962,
     "gutenberg": 1,
     "openlibrary": 6
   },
-  "updatedAt": "2026-12-12T21:01:57.518Z"
+  "updatedAt": "2026-12-12T21:18:50.277Z"
 }

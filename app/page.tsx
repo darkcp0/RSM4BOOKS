@@ -23,7 +23,8 @@ export default function HomePage() {
     const readable = items.filter((i) => i.text || i.pdf || i.scan || i.post);
     const withCover = readable.filter((i) => i.cover && i.desc);
     const pool = (withCover.length > 30 ? withCover : readable).slice();
-    const heroPool = pool.filter(
+    const featured = items.filter((i) => i.featured);
+    const heroPool = (featured.filter((i) => i.cover).length >= 8 ? featured.filter((i) => i.cover) : pool).filter(
       (i) =>
         (i.type === 'novel' || i.type === 'magazine') &&
         i.title.length <= 68 &&
@@ -51,7 +52,7 @@ export default function HomePage() {
 
     const telegram = items.filter((i) => i.source === 'telegram');
 
-    return { hero, fresh, byRating, trending, genreRows, telegram };
+    return { hero, fresh, byRating, trending, genreRows, telegram, featured };
   }, [items]);
 
   if (loading || !model) {
@@ -91,6 +92,15 @@ export default function HomePage() {
       {model.hero && <Hero item={model.hero} />}
 
       <div className="mx-auto -mt-6 max-w-[1600px]">
+        {model.featured.length >= 6 && (
+          <Carousel
+            title="روايات لا تُفوّت"
+            subtitle="أشهر الروايات العربية والعالمية"
+            items={model.featured.slice().sort((a, b) => b.rating - a.rating)}
+            more="/search/?sort=rating"
+            accent="gold"
+          />
+        )}
         {model.fresh.length >= 6 && (
           <Carousel
             title="مضاف حديثاً"

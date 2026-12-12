@@ -1,0 +1,502 @@
+[
+ {
+  "key": "naguib-mahfouz-awlad",
+  "title": "أولاد حارتنا",
+  "author": "نجيب محفوظ",
+  "year": 1967,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "naguib-mahfouz-harafish",
+  "title": "الحرافيش",
+  "author": "نجيب محفوظ",
+  "year": 1977,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "naguib-mahfouz-zuqaq",
+  "title": "زقاق المدق",
+  "author": "نجيب محفوظ",
+  "year": 1947,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "naguib-mahfouz-bein",
+  "title": "بين القصرين",
+  "author": "نجيب محفوظ",
+  "year": 1956,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "naguib-mahfouz-liss",
+  "title": "اللص والكلاب",
+  "author": "نجيب محفوظ",
+  "year": 1961,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "taha-hussein-ayyam",
+  "title": "الأيام",
+  "author": "طه حسين",
+  "year": 1929,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "taha-hussein-duaa",
+  "title": "دعاء الكروان",
+  "author": "طه حسين",
+  "year": 1934,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "yusuf-idris-haram",
+  "title": "الحرام",
+  "author": "يوسف إدريس",
+  "year": 1959,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ghassan-kanafani-rijal",
+  "title": "رجال في الشمس",
+  "author": "غسان كنفاني",
+  "year": 1963,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ghassan-kanafani-aid",
+  "title": "عائد إلى حيفا",
+  "author": "غسان كنفاني",
+  "year": 1969,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahlam-mostaghanemi-dhakira",
+  "title": "ذاكرة الجسد",
+  "author": "أحلام مستغانمي",
+  "year": 1993,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahlam-mostaghanemi-fawda",
+  "title": "فوضى الحواس",
+  "author": "أحلام مستغانمي",
+  "year": 1997,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahlam-mostaghanemi-aswad",
+  "title": "الأسود يليق بك",
+  "author": "أحلام مستغانمي",
+  "year": 2012,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ihsan-abdelquddous-la-anam",
+  "title": "لا أنام",
+  "author": "إحسان عبد القدوس",
+  "year": 1957,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "alaa-alaswany-yaacoubian",
+  "title": "عمارة يعقوبيان",
+  "author": "علاء الأسواني",
+  "year": 2002,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "alaa-alaswany-chicago",
+  "title": "شيكاغو",
+  "author": "علاء الأسواني",
+  "year": 2007,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahmed-khaled-tawfik-utopia",
+  "title": "يوتوبيا",
+  "author": "أحمد خالد توفيق",
+  "year": 2008,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahmed-mourad-turab",
+  "title": "تراب الماس",
+  "author": "أحمد مراد",
+  "year": 2010,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahmed-mourad-feel-azrak",
+  "title": "الفيل الأزرق",
+  "author": "أحمد مراد",
+  "year": 2012,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahmed-mourad-1919",
+  "title": "1919",
+  "author": "أحمد مراد",
+  "year": 2014,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "amr-abdelhamid-ard",
+  "title": "أرض السافلين",
+  "author": "عمرو عبد الحميد",
+  "year": 2014,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "mohamed-sadek-rehlat",
+  "title": "رحلة الدم",
+  "author": "محمد صادق",
+  "year": 2018,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "abderrahman-munif-mudun",
+  "title": "مدن الملح",
+  "author": "عبد الرحمن منيف",
+  "year": 1984,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "abderrahman-munif-sharq",
+  "title": "شرق المتوسط",
+  "author": "عبد الرحمن منيف",
+  "year": 1975,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "tayeb-salih-mawsim",
+  "title": "موسم الهجرة إلى الشمال",
+  "author": "الطيب صالح",
+  "year": 1966,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "tayeb-salih-urs",
+  "title": "عرس الزين",
+  "author": "الطيب صالح",
+  "year": 1969,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "hanan-lashin-",
+  "title": "أرض النفاق",
+  "author": "يوسف السباعي",
+  "year": 1949,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "coelho-alchemist",
+  "title": "الخيميائي",
+  "author": "باولو كويلو",
+  "year": 1988,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "marquez-miayat",
+  "title": "مئة عام من العزلة",
+  "author": "غابرييل غارسيا ماركيز",
+  "year": 1967,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "dostoevsky-jarima",
+  "title": "الجريمة والعقاب",
+  "author": "فيودور دوستويفسكي",
+  "year": 1866,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "dostoevsky-karamazov",
+  "title": "الإخوة كارامازوف",
+  "author": "فيودور دوستويفسكي",
+  "year": 1880,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "tolstoy-harb",
+  "title": "الحرب والسلام",
+  "author": "ليو تولستوي",
+  "year": 1869,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "camus-gharib",
+  "title": "الغريب",
+  "author": "ألبير كامو",
+  "year": 1942,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "orwell-1984",
+  "title": "1984",
+  "author": "جورج أورويل",
+  "year": 1949,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "orwell-mazraa",
+  "title": "مزرعة الحيوان",
+  "author": "جورج أورويل",
+  "year": 1945,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "hemingway-ajuz",
+  "title": "العجوز والبحر",
+  "author": "إرنست هيمنغواي",
+  "year": 1952,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "saint-exupery-amir",
+  "title": "الأمير الصغير",
+  "author": "أنطوان دو سانت إكزوبيري",
+  "year": 1943,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "huxley-alam-jadid",
+  "title": "عالم جديد شجاع",
+  "author": "ألدوس هكسلي",
+  "year": 1932,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "golding-sayid",
+  "title": "سيد الذباب",
+  "author": "ويليام غولدينغ",
+  "year": 1954,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "kafka-tahawwul",
+  "title": "التحول",
+  "author": "فرانز كافكا",
+  "year": 1915,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "hugo-bouasa",
+  "title": "البؤساء",
+  "author": "فيكتور هوغو",
+  "year": 1862,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "shakespeare-hamlet",
+  "title": "هاملت",
+  "author": "وليام شكسبير",
+  "year": 1603,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "chekhov-majmua",
+  "title": "مختارات تشيخوف",
+  "author": "أنطون تشيخوف",
+  "year": 1900,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "naguib-mahfouz-tariq",
+  "title": "الطريق",
+  "author": "نجيب محفوظ",
+  "year": 1964,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "yusuf-idris-qaa",
+  "title": "قاع المدينة",
+  "author": "يوسف إدريس",
+  "year": 1961,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ahlam-mostaghanemi-abar",
+  "title": "عابر سرير",
+  "author": "أحلام مستغانمي",
+  "year": 2003,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "sahar-khalifa-asl",
+  "title": "أسرار عائلية",
+  "author": "سحر خليفة",
+  "year": 1997,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "radwa-ashour-granada",
+  "title": "ثلاثية غرناطة",
+  "author": "رضوى عاشور",
+  "year": 1994,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "ibrahim-nasrallah-zaman",
+  "title": "زمن الخيول البيضاء",
+  "author": "إبراهيم نصر الله",
+  "year": 2007,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ },
+ {
+  "key": "sonallah-ibrahim-tilka",
+  "title": "تلك الرائحة",
+  "author": "صنع الله إبراهيم",
+  "year": 1966,
+  "genres": [
+   "novel"
+  ],
+  "rating": null
+ }
+]

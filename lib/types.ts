@@ -13,13 +13,14 @@ export interface Item {
   lang: string;
   cover?: string | null;
   desc: string;
-  source: 'ia' | 'gutenberg' | 'openlibrary' | 'telegram';
+  source: 'ia' | 'gutenberg' | 'openlibrary' | 'telegram' | 'googlebooks';
   text?: string | null;
   pdf?: string | null;
   scan?: boolean;
   post?: string | null;
   added: string;
   pop: number;
+  featured?: boolean;
 }
 
 export interface CatalogStats {

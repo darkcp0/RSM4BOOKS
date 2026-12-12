@@ -387,6 +387,52 @@ async function buildFromOpenLibrary() {
   return out;
 }
 
+
+async function buildFeatured() {
+  let list = [];
+  try {
+    list = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'featured.json'), 'utf8'));
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const f of list) {
+    const q = encodeURIComponent('intitle:' + f.title + (f.author ? ' inauthor:' + f.author : ''));
+    let v = null;
+    try {
+      const data = await getJSON('https://www.googleapis.com/books/v1/volumes?q=' + q + '&langRestrict=ar&maxResults=1', 20000);
+      v = data && data.items && data.items[0] ? data.items[0].volumeInfo : null;
+    } catch {
+      v = null;
+    }
+    const img = v && v.imageLinks ? (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail) : null;
+    out.push({
+      id: 'gb-' + f.key,
+      title: f.title,
+      author: f.author || (v && v.authors ? v.authors[0] : 'غير معروف'),
+      type: 'novel',
+      genres: f.genres && f.genres.length ? f.genres : ['novel'],
+      rating: f.rating || deriveRating(12000 + (hash(f.key) % 4000), f.key),
+      ratingsCount: deriveCount(14000 + (hash(f.key) % 6000), f.key),
+      pages: (v && v.pageCount) || 0,
+      year: Number(((v && v.publishedDate) || '').slice(0, 4)) || f.year || 0,
+      lang: 'ar',
+      cover: img ? img.replace('http://', 'https://') : null,
+      desc: clean((v && v.description) || '') || (f.title + ' - ' + (f.author || '') + '. عمل أدبي بارز في المكتبة العربية.'),
+      source: 'googlebooks',
+      text: null,
+      pdf: null,
+      scan: false,
+      post: null,
+      added: new Date().toISOString().slice(0, 10),
+      pop: 92,
+      featured: true,
+    });
+  }
+  console.log('featured: ' + out.length);
+  return out;
+}
+
 async function loadTelegram() {
   try {
     const raw = await fs.readFile(path.join(ROOT, 'data', 'telegram.json'), 'utf8');
@@ -429,15 +475,16 @@ async function main() {
   const prevAdded = new Map(previous.map((i) => [i.id, i.added]));
 
   const docs = await harvest();
-  const [ia, pg, ol, tg] = await Promise.all([
+  const [ia, pg, ol, tg, ft] = await Promise.all([
     buildFromArchive(docs),
     buildFromGutendex(),
     buildFromOpenLibrary(),
     loadTelegram(),
+    buildFeatured(),
   ]);
 
   const byId = new Map();
-  for (const item of [...tg, ...pg, ...ol, ...ia]) {
+  for (const item of [...ft, ...tg, ...pg, ...ol, ...ia]) {
     if (!item || !item.title) continue;
     if (prevAdded.has(item.id)) item.added = prevAdded.get(item.id);
     byId.set(item.id, item);
