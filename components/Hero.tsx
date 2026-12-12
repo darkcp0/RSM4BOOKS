@@ -72,15 +72,22 @@ export default function Hero({ item }: { item: Item }) {
               >
                 <BookOpen size={18} /> اقرأ الآن
               </Link>
-            ) : (
+            ) : item.post ? (
               <a
-                href={item.post || '#'}
+                href={item.post}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-extrabold text-white transition hover:brightness-110"
               >
                 <BookOpen size={18} /> افتح البوست
               </a>
+            ) : (
+              <Link
+                href={titleHref(item)}
+                className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-extrabold text-white transition hover:brightness-110"
+              >
+                <Info size={18} /> صفحة العمل
+              </Link>
             )}
             <button
               onClick={() => toggle(item.id)}
