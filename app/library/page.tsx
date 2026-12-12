@@ -40,9 +40,14 @@ export default function LibraryPage() {
     setNote(null);
     let ok = 0;
     let skipped = 0;
+    const existing = await listLocalBooks();
     for (const f of Array.from(files)) {
       const kind = bookKind(f.name, f.type);
       if (kind === 'other') {
+        skipped++;
+        continue;
+      }
+      if (existing.some((b) => b.name === f.name && b.size === f.size)) {
         skipped++;
         continue;
       }

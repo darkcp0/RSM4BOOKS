@@ -6,6 +6,8 @@ import JSZip from 'jszip';
 import { ArrowRight, ChevronLeft, ChevronRight, Loader2, Minus, Moon, Plus, Sun } from 'lucide-react';
 import { bookKind, getLocalBook, prettyName, type LocalBook } from '@/lib/localdb';
 
+const PDF_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs';
+
 type Theme = 'dark' | 'day' | 'paper';
 
 const THEME_CLASS: Record<Theme, string> = {
@@ -80,6 +82,9 @@ export default function LocalReader({ id }: { id: string }) {
   const [missing, setMissing] = useState(false);
   const [text, setText] = useState<string | null>(null);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [pdfPages, setPdfPages] = useState<number>(0);
+  const [pdfDoc, setPdfDoc] = useState<any>(null);
+  const [pdfPage, setPdfPage] = useState(0);
   const [busy, setBusy] = useState(true);
   const [theme, setTheme] = useState<Theme>('dark');
   const [size, setSize] = useState(19);
@@ -110,6 +115,18 @@ export default function LocalReader({ id }: { id: string }) {
       try {
         if (k === 'pdf') {
           setPdfUrl(URL.createObjectURL(b.blob));
+          try {
+            const pdfjs = await import('pdfjs-dist');
+            pdfjs.GlobalWorkerOptions.workerSrc = PDF_WORKER;
+            const buf = await b.blob.arrayBuffer();
+            const doc = await pdfjs.getDocument({ data: buf }).promise;
+            setPdfDoc(doc);
+            setPdfPages(doc.numPages);
+            const saved = Number(localStorage.getItem(`rsm4books:local:${id}`) || 0);
+            if (saved > 0 && saved < doc.numPages) setPdfPage(saved);
+          } catch {
+            setPdfDoc(null);
+          }
         } else if (k === 'text') {
           setText(await b.blob.text());
         } else if (k === 'epub') {
@@ -135,6 +152,10 @@ export default function LocalReader({ id }: { id: string }) {
   useEffect(() => {
     if (book && pages.length) localStorage.setItem(`rsm4books:local:${id}`, String(page));
   }, [page, book, pages.length, id]);
+
+  useEffect(() => {
+    if (book && pdfPages) localStorage.setItem(`rsm4books:local:${id}`, String(pdfPage));
+  }, [pdfPage, book, pdfPages, id]);
 
   const go = (dir: 1 | -1) => setPage((p) => Math.min(Math.max(0, p + dir), Math.max(0, pages.length - 1)));
 
@@ -205,10 +226,40 @@ export default function LocalReader({ id }: { id: string }) {
         </div>
       )}
 
-      {!busy && !missing && kind === 'pdf' && pdfUrl && (
-        <div className="mx-auto max-w-5xl px-3 py-4 sm:px-6">
-          <iframe src={pdfUrl} title={book?.name || 'PDF'} className="h-[82vh] w-full rounded-xl border border-black/10 bg-white" />
-          <p className="mt-3 text-center text-[11px] opacity-50">عارض PDF مدمج · الملف من جهازك، ولم يُرفع إلى أي خادم.</p>
+      {!busy && !missing && kind === 'pdf' && (
+        <div className="mx-auto max-w-4xl px-2 py-4 sm:px-4">
+          {pdfDoc && pdfPages > 0 ? (
+            <>
+              <div className="flex items-center justify-between px-2 pb-3 text-xs opacity-70">
+                <span>صفحة {pdfPage + 1} من {pdfPages}</span>
+                <span className="flex items-center gap-2">
+                  <button
+                    onClick={() => setPdfPage((p) => Math.max(0, p - 1))}
+                    disabled={pdfPage === 0}
+                    className="rounded-full border border-current/20 px-3 py-1 font-bold disabled:opacity-30"
+                  >
+                    السابقة
+                  </button>
+                  <button
+                    onClick={() => setPdfPage((p) => Math.min(pdfPages - 1, p + 1))}
+                    disabled={pdfPage >= pdfPages - 1}
+                    className="rounded-full bg-crimson px-3 py-1 font-bold text-white disabled:opacity-30"
+                  >
+                    التالية
+                  </button>
+                </span>
+              </div>
+              <PdfPage doc={pdfDoc} index={pdfPage} />
+              <p className="mt-4 text-center text-[11px] opacity-50">
+                عارض PDF مدمج · الملف من جهازك، ولم يُرفع إلى أي خادم.
+              </p>
+            </>
+          ) : pdfUrl ? (
+            <div className="px-2">
+              <iframe src={pdfUrl} title={book?.name || 'PDF'} className="h-[80vh] w-full rounded-xl border border-black/10 bg-white" />
+              <p className="mt-3 text-center text-[11px] opacity-50">عارض PDF المدمج في المتصفح · الملف من جهازك.</p>
+            </div>
+          ) : null}
         </div>
       )}
 
@@ -242,4 +293,38 @@ export default function LocalReader({ id }: { id: string }) {
       )}
     </div>
   );
+}
+
+
+function PdfPage({ doc, index }: { doc: any; index: number }) {
+  const ref = useRef<HTMLCanvasElement | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const page = await doc.getPage(index + 1);
+        const viewport = page.getViewport({ scale: 1 });
+        const targetWidth = Math.min(900, ref.current?.parentElement?.clientWidth || 900);
+        const scale = targetWidth / viewport.width;
+        const scaled = page.getViewport({ scale });
+        const canvas = ref.current;
+        if (!canvas || cancelled) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        canvas.width = Math.floor(scaled.width);
+        canvas.height = Math.floor(scaled.height);
+        await page.render({ canvasContext: ctx, viewport: scaled, canvas }).promise;
+      } catch {
+        if (!cancelled) setError(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [doc, index]);
+
+  if (error) return <p className="py-10 text-center text-xs opacity-60">تعذّر عرض هذه الصفحة.</p>;
+  return <canvas ref={ref} className="mx-auto w-full rounded-lg bg-white shadow-lg" />;
 }
