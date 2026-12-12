@@ -76,6 +76,28 @@ export default function Cover({
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            try {
+              const c = document.createElement('canvas');
+              c.width = 12;
+              c.height = 18;
+              const ctx = c.getContext('2d');
+              if (!ctx) return;
+              ctx.drawImage(img, 0, 0, 12, 18);
+              const d = ctx.getImageData(0, 0, 12, 18).data;
+              let min = 255;
+              let max = 0;
+              for (let i = 0; i < d.length; i += 4) {
+                const v = (d[i] + d[i + 1] + d[i + 2]) / 3;
+                if (v < min) min = v;
+                if (v > max) max = v;
+              }
+              if (max - min < 12) setFailed(true);
+            } catch {
+              /* tainted canvas: keep the image */
+            }
+          }}
           className="h-full w-full object-cover"
         />
       ) : (
