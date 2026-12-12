@@ -33,6 +33,7 @@ jobs:
         run: node scripts/refresh-catalog.mjs
         env:
           CACHE_DIR: ${{ runner.temp }}/rsm4cache
+          CATALOG_LIMIT: '3200'
 
       - name: Commit refreshed catalogue
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
