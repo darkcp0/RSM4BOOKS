@@ -28,7 +28,7 @@ export default function Hero({ item }: { item: Item }) {
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/10 px-3 py-1 text-[11px] font-bold text-gold">
             <Sparkles size={13} /> اختيار اليوم
           </div>
-          <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
+          <h1 className="line-clamp-2 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
             {item.title}
           </h1>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">

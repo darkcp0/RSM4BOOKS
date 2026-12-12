@@ -23,10 +23,16 @@ export default function HomePage() {
     const readable = items.filter((i) => i.text || i.pdf || i.scan || i.post);
     const withCover = readable.filter((i) => i.cover && i.desc);
     const pool = (withCover.length > 30 ? withCover : readable).slice();
-    const hero = pool
-      .filter((i) => i.rating >= 4.3)
-      .sort((a, b) => b.pop - a.pop)
-      .slice(0, 40)[dayIndex(Math.min(40, pool.filter((i) => i.rating >= 4.3).length))] ?? pool[0];
+    const heroPool = pool.filter(
+      (i) =>
+        (i.type === 'novel' || i.type === 'magazine') &&
+        i.title.length <= 68 &&
+        i.author !== 'غير معروف' &&
+        i.rating >= 4.2 &&
+        i.cover
+    );
+    const pick = heroPool.length >= 12 ? heroPool : pool.filter((i) => i.rating >= 4.3);
+    const hero = pick.sort((a, b) => b.pop - a.pop)[dayIndex(pick.length)] ?? pool[0];
 
     const now = Date.now();
     const fresh = items
