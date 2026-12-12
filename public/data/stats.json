@@ -1,32 +1,32 @@
 {
-  "total": 6490,
+  "total": 2850,
   "byType": {
     "novel": 860,
-    "book": 5172,
+    "book": 1532,
     "magazine": 455,
     "comic": 3
   },
   "byGenre": {
-    "novel": 4737,
+    "novel": 1103,
     "religion": 587,
-    "history": 603,
-    "medicine": 310,
+    "history": 600,
+    "medicine": 307,
     "philosophy": 215,
-    "science": 335,
+    "science": 279,
     "magazine": 106,
     "adventure": 53,
     "animals": 74,
     "nature": 3,
-    "selfdev": 74,
+    "selfdev": 67,
     "comics": 3,
     "fantasy": 16,
-    "mystery": 49,
+    "mystery": 50,
     "thriller": 16,
     "scifi": 3,
     "action": 21
   },
   "byLang": {
-    "ar": 6490
+    "ar": 2850
   },
   "sources": {
     "googlebooks": 50,
@@ -34,15 +34,15 @@
     "gutenberg": 1,
     "openlibrary": 6,
     "abjjad": 360,
-    "wikisource": 4097,
-    "user": 14
+    "user": 14,
+    "wikisource": 457
   },
   "licences": {
     "catalogue entry only": 57,
     "public domain / open (Internet Archive item)": 1962,
     "free to read on Abjjad, not redistributable": 360,
-    "CC BY-SA 4.0 (Arabic Wikisource)": 4097,
-    "catalogue entry only (in copyright, cover supplied by the owner)": 14
+    "catalogue entry only (in copyright, cover supplied by the owner)": 14,
+    "CC BY-SA 4.0 (Arabic Wikisource)": 457
   },
-  "updatedAt": "2026-12-12T21:32:15.328Z"
+  "updatedAt": "2026-12-12T21:38:38.069Z"
 }

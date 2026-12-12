@@ -38,6 +38,10 @@ const QUERIES = [
   { g: 'novel', t: 'novel', q: 'subject:(أدب عربي) OR subject:(أدب)' },
   { g: 'history', t: 'book', q: 'subject:(سيرة) OR subject:(مذكرات)' },
   { g: 'science', t: 'magazine', q: 'subject:(تكنولوجيا) OR subject:(حاسوب) OR subject:(رياضيات)' },
+  { g: 'novel', t: 'novel', q: 'collection:(booksbylanguage_arabic) AND mediatype:texts' },
+  { g: 'history', t: 'book', q: 'collection:(booksbylanguage_arabic) AND subject:(تاريخ)' },
+  { g: 'religion', t: 'book', q: 'collection:(booksbylanguage_arabic) AND subject:(إسلام)' },
+  { g: 'novel', t: 'novel', q: 'collection:(booksbylanguage_arabic) AND subject:(أدب)' },
 ];
 
 const GENRE_RULES = [
