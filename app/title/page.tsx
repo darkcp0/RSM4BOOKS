@@ -112,7 +112,7 @@ function Inner() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-extrabold text-white transition hover:brightness-110"
                   >
-                    <ExternalLink size={18} /> افتح البوست في تيليغرام
+                    <ExternalLink size={18} /> {item.source === 'abjjad' ? 'اقرأ على أبجد' : 'افتح البوست في تيليغرام'}
                   </a>
                 ) : (
                   <span className="rounded-full border border-white/10 px-5 py-3 text-xs text-muted">
@@ -143,7 +143,7 @@ function Inner() {
               </div>
 
               <p className="mt-5 text-[11px] leading-6 text-muted/70">
-                المصدر: {item.source === 'ia' ? 'Internet Archive' : item.source === 'gutenberg' ? 'Project Gutenberg' : item.source === 'telegram' ? 'قناة تيليغرام' : 'Open Library'}
+                المصدر: {item.source === 'ia' ? 'Internet Archive' : item.source === 'gutenberg' ? 'Project Gutenberg' : item.source === 'telegram' ? 'قناة تيليغرام' : item.source === 'abjjad' ? 'أبجد' : item.source === 'googlebooks' ? 'Google Books / Open Library' : 'Open Library'}
                 {' · '}
                 {item.text || item.pdf ? 'نص كامل متاح للقراءة داخل الموقع' : item.post ? 'العنوان معروض للتعريف، والنص الكامل عبر القناة' : ''}
               </p>

@@ -364,7 +364,7 @@ function Inner() {
         <div className="mx-auto max-w-xl px-6 py-20 text-center">
           <h1 className="text-xl font-extrabold">النص الكامل غير متاح داخل الموقع</h1>
           <p className="mt-3 text-sm leading-7 opacity-70">
-            هذا العنوان معروض للتعريف فقط. النص الكامل متاح عبر القناة المصدر.
+            هذا العنوان معروض للتعريف فقط. النص الكامل متاح للقراءة عند المصدر.
           </p>
           {item.post && (
             <a
@@ -373,7 +373,7 @@ function Inner() {
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-sm font-bold text-white"
             >
-              <ExternalLink size={15} /> افتح البوست
+              <ExternalLink size={15} /> {item.source === 'abjjad' ? 'اقرأ على أبجد' : 'افتح البوست'}
             </a>
           )}
         </div>

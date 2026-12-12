@@ -13,7 +13,7 @@ export interface Item {
   lang: string;
   cover?: string | null;
   desc: string;
-  source: 'ia' | 'gutenberg' | 'openlibrary' | 'telegram' | 'googlebooks';
+  source: 'ia' | 'gutenberg' | 'openlibrary' | 'telegram' | 'googlebooks' | 'abjjad';
   text?: string | null;
   pdf?: string | null;
   scan?: boolean;
@@ -21,6 +21,7 @@ export interface Item {
   added: string;
   pop: number;
   featured?: boolean;
+  licence?: string;
 }
 
 export interface CatalogStats {

@@ -51,8 +51,9 @@ export default function HomePage() {
     })).filter((r) => r.items.length >= 6);
 
     const telegram = items.filter((i) => i.source === 'telegram');
+    const abjjad = items.filter((i) => i.source === 'abjjad');
 
-    return { hero, fresh, byRating, trending, genreRows, telegram, featured };
+    return { hero, fresh, byRating, trending, genreRows, telegram, featured, abjjad };
   }, [items]);
 
   if (loading || !model) {
@@ -154,6 +155,14 @@ export default function HomePage() {
           />
         ))}
 
+        {model.abjjad.length > 0 && (
+          <Carousel
+            title="مجاني على أبجد"
+            subtitle="كتب وروايات متاحة للقراءة مجاناً على منصة أبجد"
+            items={model.abjjad.slice(0, 20)}
+            accent="crimson"
+          />
+        )}
         {model.telegram.length > 0 && (
           <Carousel
             title="من قناة Taha"

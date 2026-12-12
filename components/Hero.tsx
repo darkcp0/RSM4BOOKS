@@ -79,7 +79,7 @@ export default function Hero({ item }: { item: Item }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-extrabold text-white transition hover:brightness-110"
               >
-                <BookOpen size={18} /> افتح البوست
+                <BookOpen size={18} /> {item.source === 'abjjad' ? 'اقرأ على أبجد' : 'افتح البوست'}
               </a>
             ) : (
               <Link

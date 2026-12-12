@@ -45,7 +45,7 @@ export default function BookCard({ item, full = false }: { item: Item; full?: bo
                 rel="noreferrer"
                 className="flex flex-1 items-center justify-center gap-1 rounded-md bg-white/10 px-2 py-1 text-[11px] font-bold text-white/85"
               >
-                <FileText size={12} /> البوست
+                <FileText size={12} /> {item.source === 'abjjad' ? 'اقرأ على أبجد' : 'البوست'}
               </a>
             ) : (
               <span className="flex flex-1 items-center justify-center gap-1 rounded-md bg-white/10 px-2 py-1 text-[11px] font-bold text-white/85">
