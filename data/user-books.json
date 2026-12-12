@@ -1,0 +1,170 @@
+[
+ {
+  "id": "ub-fan-alwaey",
+  "title": "فن الوعي بالذات",
+  "author": "باتريك كينج",
+  "desc": "كيف تتعمق بداخلك وتفحص مشاعرك، وتكتشف طاقاتك الخفية وتتعرف نفسك حق المعرفة.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-fan-alwaey.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-tahawwul-dhihni",
+  "title": "التحول الذهني",
+  "author": "د. باربرا أوكلي",
+  "desc": "اكسر عوائق التعلم واكتشف قدراتك الكامنة. يستعرض قصصاً حقيقية لأشخاص غيروا مساراتهم بالكامل.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-tahawwul-dhihni.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-aql-aqwa",
+  "title": "العقل أقوى من الظروف",
+  "author": "بيتر هولينز",
+  "desc": "الانضباط الذاتي للتنفيذ دون أعذار، والتحكم في دوافعك ومواصلة التقدم عندما تريد الاستسلام.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-aql-aqwa.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-la-yuqawim",
+  "title": "لا يقاوم",
+  "author": "آدم ألتر",
+  "desc": "ارتفاع إدمان التكنولوجيا والأعمال التي تسعى لتقييدنا بها؛ كيف أصبح الإدمان سلوكياً عبر الإشعارات والإعجابات والتمرير اللانهائي.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-la-yuqawim.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-la-sabil",
+  "title": "لا سبيل للنزول",
+  "author": "غراهام باولي",
+  "desc": "الحياة والموت على قمة كي تو (K2)؛ كيف يتصرف الإنسان تحت أقصى درجات الخطر ونقص الأكسجين.",
+  "genres": [
+   "adventure"
+  ],
+  "cover": "covers/ub-la-sabil.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-kayfa-yafham",
+  "title": "كيف يفهم الإنسان العالم؟",
+  "author": "ديفيد هيوم",
+  "desc": "كيف نعرف ما نعرفه، وهل يعتمد فهمنا للعالم على العقل وحده أم على التجربة الحسية.",
+  "genres": [
+   "philosophy"
+  ],
+  "cover": "covers/ub-kayfa-yafham.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-aza-ahl-albala",
+  "title": "عزاء لأهل البلاء",
+  "author": "",
+  "desc": "رسالة إيمانية لمواساة من ابتُلي بمصيبة في نفسه أو أهله، أو فُجع بفقد الأبناء والأحباب.",
+  "genres": [
+   "religion"
+  ],
+  "cover": "covers/ub-aza-ahl-albala.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-al-muhaffiz",
+  "title": "المحفز",
+  "author": "جونا برجر",
+  "desc": "كيف تُغيّر قناعة أي شخص؛ دليل عملي للأبحاث النفسية وقصص الواقع.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-al-muhaffiz.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-naam-lilhayah",
+  "title": "نعم للحياة",
+  "author": "فيكتور إي. فرانكل",
+  "desc": "قدرة الإنسان على إيجاد المعنى والأمل والتمسك بالحياة في أشد الظروف، وحرية اختيار موقفه.",
+  "genres": [
+   "philosophy"
+  ],
+  "cover": "covers/ub-naam-lilhayah.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-la-tathaq",
+  "title": "لا تثق بحدسك",
+  "author": "سيث ستيفنز دافيدويتس",
+  "desc": "استخدم البيانات لتحقيق ما تريده حقاً في الحياة.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-la-tathaq.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-muadalat",
+  "title": "معادلات عاطفية",
+  "author": "تشيب كونلي",
+  "desc": "خطوات بسيطة لصناعة السعادة والنجاح في العمل والحياة.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-muadalat.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-afdal-ikhtibarat",
+  "title": "أفضل اختبارات القياسات النفسية",
+  "author": "مايك بريون",
+  "desc": "1000 سؤال وإجابة لاختبارات لفظية ورقمية وشخصية.",
+  "genres": [
+   "philosophy"
+  ],
+  "cover": "covers/ub-afdal-ikhtibarat.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-luabat-talallum",
+  "title": "لعبة التعلم",
+  "author": "آنا لورينا فابريجا",
+  "desc": "تعليم الأطفال التفكير بأنفسهم وقبول التحدي وحب التعلم.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-luabat-talallum.jpg",
+  "pages": 0,
+  "year": 0
+ },
+ {
+  "id": "ub-mudmin-drama",
+  "title": "مدمن الدراما",
+  "author": "د. سكوت ليونز",
+  "desc": "كيف تتخلص من إدمان الأزمات والفوضى في نفسك والآخرين.",
+  "genres": [
+   "selfdev"
+  ],
+  "cover": "covers/ub-mudmin-drama.jpg",
+  "pages": 0,
+  "year": 0
+ }
+]

@@ -433,6 +433,39 @@ async function buildFeatured() {
   return out;
 }
 
+
+async function buildFromUserBooks() {
+  let list = [];
+  try {
+    list = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'user-books.json'), 'utf8'));
+  } catch {
+    return [];
+  }
+  return list.map((b) => ({
+    id: b.id,
+    title: b.title,
+    author: b.author || 'غير معروف',
+    type: 'book',
+    genres: b.genres && b.genres.length ? b.genres : ['selfdev'],
+    rating: b.rating || 4.6,
+    ratingsCount: b.ratingsCount || 120,
+    pages: b.pages || 0,
+    year: b.year || 0,
+    lang: 'ar',
+    cover: b.cover || null,
+    desc: clean(b.desc || ''),
+    source: 'user',
+    text: null,
+    pdf: null,
+    scan: false,
+    post: null,
+    added: b.added || new Date().toISOString().slice(0, 10),
+    pop: 85,
+    featured: true,
+    licence: 'catalogue entry only (in copyright, cover supplied by the owner)',
+  }));
+}
+
 async function loadTelegram() {
   try {
     const raw = await fs.readFile(path.join(ROOT, 'data', 'telegram.json'), 'utf8');
@@ -475,16 +508,17 @@ async function main() {
   const prevAdded = new Map(previous.map((i) => [i.id, i.added]));
 
   const docs = await harvest();
-  const [ia, pg, ol, tg, ft] = await Promise.all([
+  const [ia, pg, ol, tg, ft, ub] = await Promise.all([
     buildFromArchive(docs),
     buildFromGutendex(),
     buildFromOpenLibrary(),
     loadTelegram(),
     buildFeatured(),
+    buildFromUserBooks(),
   ]);
 
   const byId = new Map();
-  for (const item of [...ft, ...tg, ...pg, ...ol, ...ia]) {
+  for (const item of [...ub, ...ft, ...tg, ...pg, ...ol, ...ia]) {
     if (!item || !item.title) continue;
     if (prevAdded.has(item.id)) item.added = prevAdded.get(item.id);
     byId.set(item.id, item);

@@ -13,6 +13,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { useCatalog } from '@/lib/useCatalog';
+import LocalReader from '@/components/LocalReader';
 import { findItem } from '@/lib/catalog';
 import { useProgress } from '@/lib/local';
 
@@ -104,8 +105,19 @@ function Inner() {
         if (!r.ok) throw new Error(String(r.status));
         return r.text();
       })
-      .then((t) => {
+      .then((raw) => {
         if (!alive) return;
+        let t = raw;
+        if (item.source === 'wikisource') {
+          try {
+            const doc = new DOMParser().parseFromString(raw, 'text/html');
+            doc.querySelectorAll('script,style,sup,.mw-editsection,.navbox,table').forEach((el) => el.remove());
+            t = (doc.body ? doc.body.textContent : '') || '';
+            t = t.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+          } catch {
+            t = raw;
+          }
+        }
         const sample = t.replace(/\s/g, '').slice(0, 4000);
         const arabic = (sample.match(/[\u0600-\u06FF]/g) || []).length;
         if (sample.length > 400 && arabic / sample.length < 0.18) {
@@ -382,10 +394,30 @@ function Inner() {
   );
 }
 
+function Gate() {
+  const [localId, setLocalId] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setLocalId(new URLSearchParams(window.location.search).get('local'));
+    setReady(true);
+  }, []);
+
+  if (!ready) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <div className="skeleton h-96 rounded-2xl" />
+      </div>
+    );
+  }
+  if (localId) return <LocalReader id={localId} />;
+  return <Inner />;
+}
+
 export default function ReadPage() {
   return (
     <Suspense fallback={<div className="mx-auto max-w-3xl px-4 py-16"><div className="skeleton h-96 rounded-2xl" /></div>}>
-      <Inner />
+      <Gate />
     </Suspense>
   );
 }

@@ -52,8 +52,9 @@ export default function HomePage() {
 
     const telegram = items.filter((i) => i.source === 'telegram');
     const abjjad = items.filter((i) => i.source === 'abjjad');
+    const wikisource = items.filter((i) => i.source === 'wikisource');
 
-    return { hero, fresh, byRating, trending, genreRows, telegram, featured, abjjad };
+    return { hero, fresh, byRating, trending, genreRows, telegram, featured, abjjad, wikisource };
   }, [items]);
 
   if (loading || !model) {
@@ -155,6 +156,15 @@ export default function HomePage() {
           />
         ))}
 
+        {model.wikisource.length > 0 && (
+          <Carousel
+            title="من ويكي مصدر"
+            subtitle="نصوص كلاسيكية كاملة بترخيص المشاع الإبداعي"
+            items={model.wikisource.slice().sort((a, b) => b.rating - a.rating).slice(0, 20)}
+            more="/search/?sort=rating"
+            accent="gold"
+          />
+        )}
         {model.abjjad.length > 0 && (
           <Carousel
             title="مجاني على أبجد"

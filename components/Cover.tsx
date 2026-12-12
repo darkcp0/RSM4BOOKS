@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Item } from '@/lib/types';
 import { genreLabel } from '@/lib/genres';
+import { BASE } from '@/lib/catalog';
 
 const PALETTES: [string, string, string][] = [
   ['#22182B', '#0E0B14', '#D4AF37'],
@@ -64,7 +65,8 @@ export default function Cover({
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const src = item.cover;
+  const raw = item.cover;
+  const src = raw && !/^https?:/i.test(raw) ? BASE + '/' + raw.replace(/^\/+/, '') : raw;
 
   return (
     <div className={`relative h-full w-full overflow-hidden bg-card ${className}`}>

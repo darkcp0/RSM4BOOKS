@@ -13,7 +13,7 @@ export interface Item {
   lang: string;
   cover?: string | null;
   desc: string;
-  source: 'ia' | 'gutenberg' | 'openlibrary' | 'telegram' | 'googlebooks' | 'abjjad';
+  source: 'ia' | 'gutenberg' | 'openlibrary' | 'telegram' | 'googlebooks' | 'abjjad' | 'user' | 'wikisource';
   text?: string | null;
   pdf?: string | null;
   scan?: boolean;
