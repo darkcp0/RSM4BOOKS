@@ -153,6 +153,43 @@ async function filesFor(id) {
   }
 }
 
+const TEXT_OK = path.join(CACHE, 'textok.json');
+let textOkCache = null;
+let pendingChecks = 0;
+async function loadTextOk() {
+  if (textOkCache) return textOkCache;
+  try {
+    textOkCache = JSON.parse(await fs.readFile(TEXT_OK, 'utf8'));
+  } catch {
+    textOkCache = {};
+  }
+  return textOkCache;
+}
+
+/** Old Internet Archive scans often carry non-Unicode OCR text. Keep a text
+ *  link only when the first kilobytes really are Arabic Unicode. */
+async function textIsArabic(url) {
+  const cache = await loadTextOk();
+  if (url in cache) return cache[url];
+  try {
+    const res = await fetch(url, {
+      headers: { Range: 'bytes=0-9000', 'user-agent': 'RSM4BOOKS-catalog/1.0' },
+      signal: AbortSignal.timeout(15000),
+    });
+    const s = Buffer.from(await res.arrayBuffer()).toString('utf8');
+    const letters = s.replace(/\s/g, '');
+    const arabic = (s.match(/[\u0600-\u06FF]/g) || []).length;
+    const ok = letters.length > 150 && arabic / Math.max(1, letters.length) > 0.2;
+    cache[url] = ok;
+    pendingChecks += 1;
+    if (pendingChecks % 25 === 0) await fs.writeFile(TEXT_OK, JSON.stringify(cache));
+    return ok;
+  } catch {
+    cache[url] = true;
+    return true;
+  }
+}
+
 function pickFiles(files) {
   const txt = files.find((f) => /DjVuTXT/i.test(f.format || '') && /\.txt$/i.test(f.name));
   const pdf =
@@ -209,7 +246,13 @@ async function buildFromArchive(docs) {
     done++;
     if (done % 200 === 0) console.log(`files ${done}/${chosen.length}`);
     const picked = pickFiles(files);
-    if (!picked.txt && !picked.pdf) return null;
+    if (!picked.txt && !picked.pdf && !picked.scan) return null;
+
+    const textUrl = picked.txt
+      ? `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${encodeURIComponent(picked.txt)}`
+      : null;
+    const goodText = textUrl ? await textIsArabic(textUrl) : false;
+    if (!goodText && !picked.pdf && !picked.scan) return null;
 
     const subject = clean(doc.subject);
     const desc = clean(doc.description).slice(0, 420);
@@ -240,13 +283,11 @@ async function buildFromArchive(docs) {
       cover: `https://archive.org/services/img/${encodeURIComponent(doc.identifier)}`,
       desc,
       source: 'ia',
-      text: picked.txt
-        ? `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${encodeURIComponent(picked.txt)}`
-        : null,
+      text: goodText ? textUrl : null,
       pdf: picked.pdf
         ? `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${encodeURIComponent(picked.pdf)}`
         : null,
-      scan: picked.scan && (type === 'magazine' || type === 'comic'),
+      scan: Boolean(picked.scan) && !goodText,
       post: null,
       added,
       pop: Math.min(100, Math.round(Math.log10(1 + downloads) * 14)),
@@ -421,6 +462,7 @@ async function main() {
     for (const g of i.genres) stats.byGenre[g] = (stats.byGenre[g] || 0) + 1;
   }
 
+  if (textOkCache) await fs.writeFile(TEXT_OK, JSON.stringify(textOkCache));
   await fs.writeFile(path.join(OUT, 'catalog.json'), JSON.stringify(catalog));
   await fs.writeFile(path.join(OUT, 'stats.json'), JSON.stringify(stats, null, 2));
   console.log(`catalog: ${catalog.length}`, JSON.stringify(stats.byType), JSON.stringify(stats.sources));

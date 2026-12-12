@@ -57,7 +57,7 @@ function Inner() {
   const { items, loading } = useCatalog();
   const item = useMemo(() => findItem(items, id), [items, id]);
 
-  const mode: 'text' | 'scan' | 'pdf' | 'none' = item
+  const baseMode: 'text' | 'scan' | 'pdf' | 'none' = item
     ? item.text
       ? 'text'
       : item.scan
@@ -71,6 +71,7 @@ function Inner() {
   const [size, setSize] = useState(19);
   const [text, setText] = useState<string | null>(null);
   const [textErr, setTextErr] = useState(false);
+  const [legacyText, setLegacyText] = useState(false);
   const [page, setPage] = useState(0);
   const [scanCount, setScanCount] = useState(10);
   const [scanMax, setScanMax] = useState(0);
@@ -96,12 +97,24 @@ function Inner() {
     let alive = true;
     setText(null);
     setTextErr(false);
+    setLegacyText(false);
     fetch(item.text)
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));
         return r.text();
       })
-      .then((t) => alive && setText(t))
+      .then((t) => {
+        if (!alive) return;
+        const sample = t.replace(/\s/g, '').slice(0, 4000);
+        const arabic = (sample.match(/[\u0600-\u06FF]/g) || []).length;
+        if (sample.length > 400 && arabic / sample.length < 0.18) {
+          setLegacyText(true);
+          setText(null);
+          return;
+        }
+        setLegacyText(false);
+        setText(t);
+      })
       .catch(() => alive && setTextErr(true));
     return () => {
       alive = false;
@@ -109,6 +122,14 @@ function Inner() {
   }, [item?.text]);
 
   const pages = useMemo(() => (text ? paginate(text) : []), [text]);
+
+  const mode: 'text' | 'scan' | 'pdf' | 'none' = legacyText
+    ? item?.pdf
+      ? 'pdf'
+      : item?.scan
+        ? 'scan'
+        : 'text'
+    : baseMode;
 
   useEffect(() => {
     if (!item) return;
@@ -319,6 +340,12 @@ function Inner() {
       )}
 
       {mode === 'pdf' && item.pdf && (
+        <>
+        {legacyText && (
+          <p className="mx-auto max-w-3xl px-4 pt-4 text-center text-[11px] opacity-60">
+            نسخة النص الأصلية بترميز قديم غير قابل للعرض، لذلك نفتح نسخة PDF الممسوحة.
+          </p>
+        )}
         <div className="mx-auto max-w-5xl px-3 py-4 sm:px-6">
           <iframe
             src={item.pdf}
@@ -329,6 +356,7 @@ function Inner() {
             عارض PDF مدمج. إن لم يظهر، جرّب متصفحاً آخر.
           </p>
         </div>
+        </>
       )}
 
       {mode === 'none' && (
