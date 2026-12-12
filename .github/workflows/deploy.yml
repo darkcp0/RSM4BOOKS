@@ -1,0 +1,66 @@
+name: Build and publish RSM4BOOKS
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Refresh catalogue (daily and manual runs)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/refresh-catalog.mjs
+        env:
+          CACHE_DIR: ${{ runner.temp }}/rsm4cache
+
+      - name: Commit refreshed catalogue
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ -n "$(git status --porcelain public/data)" ]; then
+            git config user.name "RSM4BOOKS bot"
+            git config user.email "actions@github.com"
+            git add public/data
+            git commit -m "chore: daily catalogue refresh"
+            git push
+          else
+            echo "no catalogue changes today"
+          fi
+
+      - name: Build static site
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /RSM4BOOKS
+
+      - name: Publish to gh-pages
+        run: |
+          cd out
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "RSM4BOOKS bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -q -m "deploy: ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

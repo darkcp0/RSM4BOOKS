@@ -27,7 +27,6 @@ export default function HomePage() {
       (i) =>
         (i.type === 'novel' || i.type === 'magazine') &&
         i.title.length <= 68 &&
-        i.author !== 'غير معروف' &&
         i.rating >= 4.2 &&
         i.cover
     );

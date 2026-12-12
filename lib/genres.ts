@@ -23,6 +23,8 @@ export const GENRES: GenreDef[] = [
   { key: 'religion', label: 'الدين', type: 'book', emoji: '🕌' },
   { key: 'history', label: 'التاريخ', type: 'book', emoji: '🏛️' },
   { key: 'selfdev', label: 'تطوير الذات', type: 'book', emoji: '🌱' },
+  { key: 'novel', label: 'روايات', type: 'novel', emoji: '📖' },
+  { key: 'magazine', label: 'مجلات', type: 'magazine', emoji: '📰' },
 ];
 
 export const GENRE_LABEL: Record<string, string> = Object.fromEntries(
