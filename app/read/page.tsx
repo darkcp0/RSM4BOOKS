@@ -2,7 +2,6 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import {
   ArrowRight,
   ChevronLeft,
@@ -52,8 +51,10 @@ function pageUrl(id: string, i: number) {
 }
 
 function Inner() {
-  const sp = useSearchParams();
-  const id = sp.get('id');
+  const [id, setId] = useState<string | null>(null);
+  useEffect(() => {
+    setId(new URLSearchParams(window.location.search).get('id'));
+  }, []);
   const { items, loading } = useCatalog();
   const item = useMemo(() => findItem(items, id), [items, id]);
 

@@ -1,8 +1,7 @@
 'use client';
 
-import { Suspense, useMemo } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { ArrowRight, Bookmark, BookmarkCheck, BookOpen, ExternalLink, FileText } from 'lucide-react';
 import { useCatalog } from '@/lib/useCatalog';
 import { findItem, isReadable, readHref } from '@/lib/catalog';
@@ -13,8 +12,10 @@ import Carousel from '@/components/Carousel';
 import { useMyList } from '@/lib/local';
 
 function Inner() {
-  const sp = useSearchParams();
-  const id = sp.get('id');
+  const [id, setId] = useState<string | null>(null);
+  useEffect(() => {
+    setId(new URLSearchParams(window.location.search).get('id'));
+  }, []);
   const { items, loading } = useCatalog();
   const item = useMemo(() => findItem(items, id), [items, id]);
   const { has, toggle } = useMyList();

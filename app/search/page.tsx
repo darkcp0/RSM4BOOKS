@@ -1,7 +1,6 @@
 'use client';
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { useCatalog } from '@/lib/useCatalog';
 import BookCard from '@/components/BookCard';
@@ -40,19 +39,28 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 function SearchInner() {
-  const params = useSearchParams();
   const { items, loading } = useCatalog();
 
-  const [q, setQ] = useState(params.get('q') ?? '');
+  const [q, setQ] = useState('');
   const [debounced, setDebounced] = useState(q);
   const [type, setType] = useState<ItemType | ''>('');
-  const [genre, setGenre] = useState(params.get('genre') ?? '');
+  const [genre, setGenre] = useState('');
   const [minRating, setMinRating] = useState(0);
   const [lang, setLang] = useState('');
-  const [sort, setSort] = useState(params.get('sort') ?? 'relevance');
+  const [sort, setSort] = useState('relevance');
   const [showFilters, setShowFilters] = useState(false);
   const [limit, setLimit] = useState(24);
   const sentinel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const qq = p.get('q');
+    if (qq) setQ(qq);
+    const gg = p.get('genre');
+    if (gg) setGenre(gg);
+    const ss = p.get('sort');
+    if (ss) setSort(ss);
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => setDebounced(q.trim()), 220);
