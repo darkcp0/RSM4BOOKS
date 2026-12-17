@@ -1,23 +1,23 @@
 {
-  "total": 4456,
+  "total": 4469,
   "byType": {
-    "novel": 1464,
-    "book": 1917,
+    "novel": 1472,
+    "book": 1922,
     "magazine": 1072,
     "comic": 3
   },
   "byGenre": {
-    "novel": 1271,
-    "selfdev": 208,
+    "novel": 1279,
+    "selfdev": 209,
     "adventure": 181,
-    "philosophy": 426,
-    "religion": 801,
-    "history": 857,
+    "philosophy": 425,
+    "religion": 804,
+    "history": 860,
     "action": 60,
     "mystery": 55,
-    "medicine": 489,
-    "science": 686,
-    "magazine": 222,
+    "medicine": 491,
+    "science": 684,
+    "magazine": 224,
     "animals": 158,
     "nature": 33,
     "comics": 3,
@@ -26,13 +26,13 @@
     "scifi": 1
   },
   "byLang": {
-    "ar": 4456
+    "ar": 4469
   },
   "sources": {
     "googlebooks": 50,
-    "ia": 4386,
+    "ia": 4399,
     "user": 14,
     "openlibrary": 6
   },
-  "updatedAt": "2026-12-16T14:51:58.834Z"
+  "updatedAt": "2026-12-17T10:19:51.560Z"
 }
