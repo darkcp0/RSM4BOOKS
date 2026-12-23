@@ -1,13 +1,13 @@
 {
-  "total": 4478,
+  "total": 4479,
   "byType": {
-    "novel": 1471,
+    "novel": 1472,
     "book": 1927,
     "magazine": 1077,
     "comic": 3
   },
   "byGenre": {
-    "novel": 1278,
+    "novel": 1279,
     "selfdev": 210,
     "adventure": 182,
     "philosophy": 426,
@@ -26,13 +26,13 @@
     "scifi": 1
   },
   "byLang": {
-    "ar": 4478
+    "ar": 4479
   },
   "sources": {
     "googlebooks": 50,
-    "ia": 4408,
+    "ia": 4409,
     "user": 14,
     "openlibrary": 6
   },
-  "updatedAt": "2026-12-22T10:43:38.300Z"
+  "updatedAt": "2026-12-23T10:39:09.021Z"
 }
