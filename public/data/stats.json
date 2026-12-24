@@ -7,15 +7,15 @@
     "comic": 3
   },
   "byGenre": {
-    "novel": 1279,
+    "novel": 1280,
     "selfdev": 210,
     "adventure": 182,
     "philosophy": 426,
     "religion": 805,
     "history": 863,
-    "action": 59,
+    "action": 58,
     "mystery": 55,
-    "medicine": 492,
+    "medicine": 493,
     "science": 688,
     "magazine": 224,
     "animals": 159,
@@ -34,5 +34,5 @@
     "user": 14,
     "openlibrary": 6
   },
-  "updatedAt": "2026-12-23T10:39:09.021Z"
+  "updatedAt": "2026-12-24T10:53:38.933Z"
 }
