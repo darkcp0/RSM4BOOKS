@@ -1,24 +1,24 @@
 {
   "total": 4466,
   "byType": {
-    "novel": 1468,
-    "book": 1920,
+    "novel": 1469,
+    "book": 1919,
     "magazine": 1075,
     "comic": 3
   },
   "byGenre": {
-    "novel": 1278,
-    "selfdev": 208,
+    "novel": 1279,
+    "selfdev": 209,
     "adventure": 181,
     "philosophy": 426,
-    "religion": 801,
-    "history": 861,
+    "religion": 799,
+    "history": 860,
     "action": 57,
     "mystery": 55,
     "medicine": 493,
-    "science": 688,
+    "science": 687,
     "magazine": 224,
-    "animals": 158,
+    "animals": 159,
     "nature": 33,
     "comics": 3,
     "fantasy": 34,
@@ -34,5 +34,5 @@
     "user": 14,
     "openlibrary": 6
   },
-  "updatedAt": "2026-12-31T11:29:56.015Z"
+  "updatedAt": "2027-01-01T11:40:09.773Z"
 }
