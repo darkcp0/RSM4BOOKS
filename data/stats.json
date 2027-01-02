@@ -1,0 +1,38 @@
+{
+  "total": 4469,
+  "byType": {
+    "novel": 1470,
+    "book": 1920,
+    "magazine": 1076,
+    "comic": 3
+  },
+  "byGenre": {
+    "novel": 1280,
+    "selfdev": 208,
+    "adventure": 181,
+    "philosophy": 426,
+    "religion": 801,
+    "history": 861,
+    "action": 57,
+    "mystery": 55,
+    "medicine": 493,
+    "science": 688,
+    "magazine": 224,
+    "animals": 159,
+    "nature": 33,
+    "comics": 3,
+    "fantasy": 34,
+    "thriller": 11,
+    "scifi": 1
+  },
+  "byLang": {
+    "ar": 4469
+  },
+  "sources": {
+    "googlebooks": 50,
+    "ia": 4399,
+    "user": 14,
+    "openlibrary": 6
+  },
+  "updatedAt": "2027-01-02T10:51:18.756Z"
+}
